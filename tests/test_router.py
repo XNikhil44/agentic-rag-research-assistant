@@ -7,7 +7,7 @@ def test_parses_reply():
     route = router.parse_route(
         '{"query_type": "factual", "needs_arxiv": false, "needs_web": "false", "needs_wiki": true}'
     )
-    assert route == {"query_type": "factual", "needs_arxiv": False,
+    assert route == {"query_type": "factual", "search_query": "", "needs_arxiv": False,
                      "needs_web": False, "needs_wiki": True}
 
 

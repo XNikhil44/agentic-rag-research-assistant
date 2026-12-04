@@ -29,6 +29,7 @@ class WorkflowState(TypedDict, total=False):
     needs_arxiv: bool
     needs_web: bool
     needs_wiki: bool
+    search_query: str  # keyword form of the question
 
     # Retrieval
     arxiv_docs: list[RetrievedDoc]

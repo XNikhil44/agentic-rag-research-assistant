@@ -4,7 +4,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 from src.llm import get_fast_llm
 from src.state import WorkflowState
-from src.utils import get_logger, safe_json_parse
+from src.utils import clean_text, get_logger, safe_json_parse
 
 logger = get_logger()
 
@@ -21,6 +21,7 @@ Sources available:
 Return STRICT JSON ONLY, no markdown, no explanation. Format:
 {"query_type": "factual|research|howto|comparative",
  "needs_arxiv": true|false, "needs_web": true|false, "needs_wiki": true|false,
+ "search_query": "3-8 keywords for a search engine, with acronyms expanded",
  "reasoning": "one short sentence"}"""
 
 
@@ -34,6 +35,7 @@ def parse_route(reply: str) -> dict:
     query_type = data.get("query_type")
     route = {
         "query_type": query_type if query_type in QUERY_TYPES else "research",
+        "search_query": clean_text(str(data.get("search_query") or ""), 200),
         "needs_arxiv": _as_bool(data.get("needs_arxiv")),
         "needs_web": _as_bool(data.get("needs_web")),
         "needs_wiki": _as_bool(data.get("needs_wiki")),
@@ -55,6 +57,7 @@ def router_node(state: WorkflowState) -> dict:
     route = parse_route(reply)
     trace = (
         f"Router: type={route['query_type']}, arxiv={route['needs_arxiv']}, "
-        f"web={route['needs_web']}, wiki={route['needs_wiki']}{note}"
+        f"web={route['needs_web']}, wiki={route['needs_wiki']}, "
+        f"search={route['search_query'] or state['query']!r}{note}"
     )
     return {**route, "iteration": 0, "trace": [trace]}

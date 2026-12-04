@@ -19,7 +19,7 @@ Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answe
 - [x] Day 2: retrieval agents (arXiv, web, Wikipedia)
 - [x] Day 3: router agent
 - [x] Day 4: synthesis agent with citation checks
-- [ ] Day 5: reflection agent and LangGraph workflow
+- [x] Day 5: reflection agent and LangGraph workflow
 - [ ] Day 6: command line interface
 - [ ] Day 7: Streamlit UI
 - [ ] Day 8: evaluation and results

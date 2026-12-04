@@ -23,11 +23,15 @@ def run_retrieval(
     if not state.get(flag, True):
         return {key: [], "trace": [f"{name}: skipped"]}
 
-    query = state.get("refined_query") or state["query"]
+    query = state.get("refined_query") or state.get("search_query") or state["query"]
+    # On a retry round, keep what earlier rounds found.
+    earlier = state.get(key, [])
     try:
         docs = search(query, max_results)
     except Exception as exc:  # third-party libraries raise many different types
         logger.warning("%s search failed: %s", name, exc)
-        return {key: [], "trace": [f"{name}: failed ({type(exc).__name__})"]}
+        return {key: earlier, "trace": [f"{name}: failed ({type(exc).__name__})"]}
 
-    return {key: docs, "trace": [f"{name}: {len(docs)} docs"]}
+    known = {d.get("url") for d in earlier}
+    new = [d for d in docs if d.get("url") not in known]
+    return {key: earlier + new, "trace": [f"{name}: {len(new)} docs"]}

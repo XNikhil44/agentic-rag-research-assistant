@@ -56,6 +56,7 @@ def evaluate_one(item: dict, run) -> dict:
     citations = state.get("citations", [])
     return {
         "id": item["id"],
+        "answer": state.get("final_answer", ""),  # kept for manual checking
         # A run without a real generated answer must not count towards averages.
         "ok": bool(state.get("all_docs"))
         and not any(t.startswith("Synthesis: LLM failed") for t in trace),
@@ -110,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(args.delay)
         result = evaluate_one(item, run)
         results.append(result)
-        print(json.dumps(result), flush=True)
+        print(json.dumps({k: v for k, v in result.items() if k != "answer"}), flush=True)
 
     report = {"mode": mode, "summary": summarise(results), "results": results}
     output = args.output or HERE / f"results_{mode}.json"

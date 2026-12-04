@@ -54,6 +54,8 @@ def build_context(docs: list[RetrievedDoc]) -> str:
 def clean_citations(answer: str, doc_count: int) -> str:
     """Normalise citation markers and remove numbers that match no document."""
     answer = answer.replace("【", "[").replace("】", "]")
+    # Some models add line references, e.g. [1†L3-L5].
+    answer = re.sub(r"\[(\d+)†[^\]\n]*\]", r"[\1]", answer)
 
     def fix(match: re.Match) -> str:
         numbers = [int(n) for n in match.group(1).split(",")]

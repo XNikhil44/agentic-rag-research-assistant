@@ -9,6 +9,10 @@ def test_invalid_citations_are_removed():
     assert synthesis.clean_citations("a [1, 2] b [7] c 【2】", 2) == "a [1][2] b  c [2]"
 
 
+def test_line_reference_citations_are_understood():
+    assert synthesis.clean_citations("a 【1†L3-L5】 b [2†source]", 2) == "a [1] b [2]"
+
+
 def test_merge_drops_duplicate_urls():
     assert synthesis.merge_docs({"arxiv_docs": [DOC], "web_docs": [DOC]}) == [DOC]
 

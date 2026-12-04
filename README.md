@@ -16,7 +16,7 @@ Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answe
 ## Progress
 
 - [x] Day 1: project setup, config, shared state, utilities, LLM factory
-- [ ] Day 2: retrieval agents (arXiv, web, Wikipedia)
+- [x] Day 2: retrieval agents (arXiv, web, Wikipedia)
 - [ ] Day 3: router agent
 - [ ] Day 4: synthesis agent with citation checks
 - [ ] Day 5: reflection agent and LangGraph workflow

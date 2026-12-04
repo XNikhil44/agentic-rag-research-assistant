@@ -26,10 +26,31 @@ def test_prefers_refined_query():
 
 def test_web_results_are_normalised(monkeypatch):
     class FakeDDGS:
-        def text(self, query, max_results):
+        def __init__(self, timeout):
+            pass
+
+        def text(self, query, max_results, backend):
             return [{"title": "T", "href": "https://example.com", "body": " a  b "}]
 
     monkeypatch.setattr(web_search, "DDGS", FakeDDGS)
     assert web_search.search_web("q", 1) == [
         {"source": "web", "title": "T", "url": "https://example.com", "content": "a b"}
     ]
+
+
+def test_web_tries_backup_backend(monkeypatch):
+    used = []
+
+    class FlakyDDGS:
+        def __init__(self, timeout):
+            pass
+
+        def text(self, query, max_results, backend):
+            used.append(backend)
+            if backend == "auto":
+                raise TimeoutError
+            return []
+
+    monkeypatch.setattr(web_search, "DDGS", FlakyDDGS)
+    assert web_search.search_web("q", 1) == []
+    assert used == list(web_search.BACKENDS)

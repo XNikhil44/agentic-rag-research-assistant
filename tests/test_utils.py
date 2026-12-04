@@ -26,5 +26,5 @@ def test_truncate_respects_budget():
 
 
 def test_config_flags_missing_key():
-    assert Config(openai_api_key="").validate()
-    assert Config(openai_api_key="k", max_iterations=2).validate() == []
+    assert Config(groq_api_key="", gemini_api_key="").validate()
+    assert Config(groq_api_key="", gemini_api_key="k", max_iterations=2).validate() == []

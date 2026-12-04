@@ -17,7 +17,7 @@ Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answe
 
 - [x] Day 1: project setup, config, shared state, utilities, LLM factory
 - [x] Day 2: retrieval agents (arXiv, web, Wikipedia)
-- [ ] Day 3: router agent
+- [x] Day 3: router agent
 - [ ] Day 4: synthesis agent with citation checks
 - [ ] Day 5: reflection agent and LangGraph workflow
 - [ ] Day 6: command line interface
@@ -32,6 +32,6 @@ Requires Python 3.10+.
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env           # then add your API key
+cp .env.example .env           # then add a Groq and/or Gemini key
 python -m pytest
 ```

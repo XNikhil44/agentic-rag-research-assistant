@@ -20,7 +20,7 @@ Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answe
 - [x] Day 3: router agent
 - [x] Day 4: synthesis agent with citation checks
 - [x] Day 5: reflection agent and LangGraph workflow
-- [ ] Day 6: command line interface
+- [x] Day 6: command line interface
 - [ ] Day 7: Streamlit UI
 - [ ] Day 8: evaluation and results
 
@@ -34,4 +34,13 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env           # then add a Groq and/or Gemini key
 python -m pytest
+```
+
+## Usage
+
+```bash
+python main.py "What is retrieval augmented generation?"
+python main.py "your question" --trace    # show what each agent did
+python main.py "your question" --json     # machine-readable output
+python main.py --interactive              # type exit to quit
 ```

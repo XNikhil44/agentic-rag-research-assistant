@@ -21,7 +21,7 @@ Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answe
 - [x] Day 4: synthesis agent with citation checks
 - [x] Day 5: reflection agent and LangGraph workflow
 - [x] Day 6: command line interface
-- [ ] Day 7: Streamlit UI
+- [x] Day 7: Streamlit UI
 - [ ] Day 8: evaluation and results
 
 ## Setup
@@ -43,4 +43,10 @@ python main.py "What is retrieval augmented generation?"
 python main.py "your question" --trace    # show what each agent did
 python main.py "your question" --json     # machine-readable output
 python main.py --interactive              # type exit to quit
+```
+
+## Web UI
+
+```bash
+streamlit run app.py
 ```

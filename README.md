@@ -1,28 +1,35 @@
 # Agentic RAG Multi-Agent Research Assistant
 
-A research assistant that takes a question, pulls evidence from arXiv, the web and
-Wikipedia, writes a cited answer, and critiques its own draft before finishing.
+Ask a research question and get a cited answer built from arXiv, web search and
+Wikipedia. The system chooses its sources, writes an answer with `[N]` citations,
+reviews its own draft and searches again if something is missing.
 
-> Status: work in progress.
+## Architecture
 
-## Planned architecture
-
+```mermaid
+flowchart LR
+    Q[Question] --> R[Router]
+    R --> A[arXiv]
+    R --> W[Web]
+    R --> K[Wikipedia]
+    A --> S[Synthesis]
+    W --> S
+    K --> S
+    S --> F[Reflection]
+    F -- complete or round limit --> E[Answer]
+    F -- incomplete --> A
+    F -- incomplete --> W
+    F -- incomplete --> K
 ```
-Query -> Router -> [arXiv | Web | Wikipedia] -> Synthesis -> Reflection -> Answer
-                          ^                                      |
-                          +---------- refine if incomplete ------+
-```
 
-## Progress
+| Agent | Job |
+|---|---|
+| Router | Classifies the question, picks sources, writes a keyword search query |
+| Retrieval (x3) | Fetches from each selected source in parallel, with retries |
+| Synthesis | Writes an answer using only the retrieved documents |
+| Reflection | Checks coverage and citations, requests another search round if needed |
 
-- [x] Day 1: project setup, config, shared state, utilities, LLM factory
-- [x] Day 2: retrieval agents (arXiv, web, Wikipedia)
-- [x] Day 3: router agent
-- [x] Day 4: synthesis agent with citation checks
-- [x] Day 5: reflection agent and LangGraph workflow
-- [x] Day 6: command line interface
-- [x] Day 7: Streamlit UI
-- [ ] Day 8: evaluation and results
+Built with LangGraph. Groq is the primary LLM provider and Gemini is the backup.
 
 ## Setup
 
@@ -32,21 +39,69 @@ Requires Python 3.10+.
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env           # then add a Groq and/or Gemini key
-python -m pytest
+cp .env.example .env           # Windows: copy .env.example .env
 ```
+
+Add a `GROQ_API_KEY` and/or `GEMINI_API_KEY` to `.env`.
 
 ## Usage
 
 ```bash
-python main.py "What is retrieval augmented generation?"
-python main.py "your question" --trace    # show what each agent did
-python main.py "your question" --json     # machine-readable output
-python main.py --interactive              # type exit to quit
+streamlit run app.py                      # web UI
+python main.py "your question" --trace    # command line
+python main.py --interactive
 ```
 
-## Web UI
+## Tests
 
 ```bash
-streamlit run app.py
+python -m pytest
 ```
+
+Tests replace the LLM and the searches with fakes, so they need no keys or network.
+
+## Evaluation
+
+```bash
+python -m eval.evaluate              # agentic workflow
+python -m eval.evaluate --baseline   # single web search, single answer
+```
+
+| Metric | Meaning |
+|---|---|
+| Keyword coverage | Share of expected keywords found in the answer |
+| Source coverage | Share of expected source types that were actually cited |
+| Citation pass rate | Share of questions with at least the minimum citations |
+| Iterations | Search and review rounds used |
+| Seconds | Time per question |
+
+These are simple proxies on five questions. They do not measure factual
+correctness. The baseline only searches the web, so its source coverage is lower
+by design.
+
+## Project structure
+
+```
+config.py            settings from .env
+main.py              command line interface
+app.py               Streamlit UI
+src/graph.py         LangGraph workflow
+src/agents/          router, retrieval, synthesis, reflection
+src/llm.py           LLM providers and fallback
+src/state.py         data shared between agents
+eval/                benchmark questions and metrics
+tests/               offline tests
+examples/            single pipeline run
+```
+
+## Limitations
+
+- Citation numbers are checked to exist, but not that the source supports the claim.
+- Only abstracts, search snippets and article introductions are read.
+- Free search and LLM services can rate limit or time out.
+- No conversation memory; each question is independent.
+- Tested with English questions only.
+
+## Author
+
+Nikhil Kumar ([XNikhil44](https://github.com/XNikhil44))

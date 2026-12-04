@@ -1,0 +1,22 @@
+[
+  {"id": "q1", "query": "What are the latest advances in federated learning for healthcare?",
+   "expected_sources": ["arxiv", "web"],
+   "expected_keywords": ["federated", "healthcare", "privacy", "hospital"],
+   "expected_min_citations": 2},
+  {"id": "q2", "query": "What is retrieval-augmented generation (RAG)?",
+   "expected_sources": ["arxiv", "wikipedia"],
+   "expected_keywords": ["retrieval", "generation", "language model", "documents"],
+   "expected_min_citations": 2},
+  {"id": "q3", "query": "How do vision-language models like LLaVA work?",
+   "expected_sources": ["arxiv", "web"],
+   "expected_keywords": ["vision", "language", "image", "encoder"],
+   "expected_min_citations": 2},
+  {"id": "q4", "query": "Compare AI agent frameworks: LangGraph vs CrewAI vs AutoGen",
+   "expected_sources": ["web", "arxiv"],
+   "expected_keywords": ["LangGraph", "CrewAI", "AutoGen", "agent"],
+   "expected_min_citations": 2},
+  {"id": "q5", "query": "What are small language models and why are they popular?",
+   "expected_sources": ["arxiv", "web"],
+   "expected_keywords": ["small", "efficient", "parameters", "cost"],
+   "expected_min_citations": 2}
+]

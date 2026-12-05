@@ -64,7 +64,8 @@ button:disabled { opacity: .5; cursor: default; }
 @keyframes flow { to { stroke-dashoffset: -16; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; scroll-behavior: auto !important; } }
 .hero { height: clamp(110px, 24vw, 220px); font-family: "Host Grotesk", system-ui, sans-serif; cursor: crosshair; }
-.globe { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55; }
+/* screen blend: the black of space disappears and the colour glow stays visible */
+.planet { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .45; mix-blend-mode: screen; }
 .tilt { perspective: 900px; }
 .tilt-inner { transform-style: preserve-3d; height: 100%; }
 .sources .tilt-inner > a { height: 100%; }

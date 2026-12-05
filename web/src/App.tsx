@@ -13,7 +13,7 @@ const SAMPLES = [
 ];
 const SOURCES = ["arxiv", "web", "wiki"];
 
-const Globe3D = lazy(() => import("@/components/Globe3D"));
+const PlanetBackground = lazy(() => import("@/components/PlanetBackground"));
 
 // FluidType needs WebGL2; without it a normal heading is shown.
 const HAS_WEBGL2 = !!document.createElement("canvas").getContext("webgl2");
@@ -89,7 +89,7 @@ export default function App() {
     <>
       <div className="aurora" aria-hidden><i /><i /><i /></div>
       <Suspense fallback={null}>
-        <Globe3D busy={busy} />
+        <PlanetBackground busy={busy} />
       </Suspense>
       <main>
         <motion.header {...rise}>

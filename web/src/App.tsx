@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, lazy, Suspense, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { FluidType } from "@/components/ui/fluid-type";
+import Tilt from "@/components/Tilt";
 import { research, ResearchEvent, Result } from "./api";
 import Pipeline, { Statuses } from "./Pipeline";
 
@@ -10,6 +12,11 @@ const SAMPLES = [
   "Compare LangGraph, CrewAI and AutoGen",
 ];
 const SOURCES = ["arxiv", "web", "wiki"];
+
+const Globe3D = lazy(() => import("@/components/Globe3D"));
+
+// FluidType needs WebGL2; without it a normal heading is shown.
+const HAS_WEBGL2 = !!document.createElement("canvas").getContext("webgl2");
 
 const rise = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 } };
 
@@ -81,9 +88,18 @@ export default function App() {
   return (
     <>
       <div className="aurora" aria-hidden><i /><i /><i /></div>
+      <Suspense fallback={null}>
+        <Globe3D busy={busy} />
+      </Suspense>
       <main>
         <motion.header {...rise}>
-          <h1>Agentic <span>RAG</span></h1>
+          {HAS_WEBGL2 ? (
+            <div className="hero">
+              <FluidType lines={["Agentic RAG"]} outline="rgba(255,255,255,0.6)" className="font-bold tracking-[-0.04em]" />
+            </div>
+          ) : (
+            <h1>Agentic <span>RAG</span></h1>
+          )}
           <p>Research assistant that searches, cites and reviews its own answer.</p>
         </motion.header>
 
@@ -117,7 +133,9 @@ export default function App() {
           ))}
         </div>
 
-        <Pipeline statuses={statuses} round={round} />
+        <Tilt max={7}>
+          <Pipeline statuses={statuses} round={round} />
+        </Tilt>
 
         {started && (
           <div className="log" aria-live="polite">
@@ -160,21 +178,22 @@ export default function App() {
 
             <section className="sources">
               {citations.map((c, i) => (
+                <Tilt key={c.number} max={14}>
                 <motion.a
-                  key={c.number}
                   id={`src-${c.number}`}
                   className="glass"
                   href={/^https?:\/\//.test(c.url) ? c.url : undefined}
                   target="_blank"
                   rel="noreferrer"
-                  {...rise}
+                  initial={{ opacity: 0, rotateY: -70, y: 24 }}
+                  animate={{ opacity: 1, rotateY: 0, y: 0 }}
                   transition={{ delay: 0.25 + i * 0.07 }}
-                  whileHover={{ y: -4 }}
                 >
                   <small>[{c.number}] {c.source}</small>
                   <strong>{c.title}</strong>
                   <p>{c.snippet}</p>
                 </motion.a>
+                </Tilt>
               ))}
             </section>
           </>

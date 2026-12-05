@@ -87,7 +87,7 @@ export default function App() {
 
   return (
     <>
-      <div className="aurora" aria-hidden><i /><i /><i /></div>
+      <div className="aurora" aria-hidden><i /><i /><i /><b /><b /></div>
       <Suspense fallback={null}>
         <PlanetBackground busy={busy} />
       </Suspense>
@@ -133,8 +133,8 @@ export default function App() {
           ))}
         </div>
 
-        <Tilt max={7}>
-          <Pipeline statuses={statuses} round={round} />
+        <Tilt max={4}>
+          <Pipeline statuses={statuses} round={round} trace={trace} />
         </Tilt>
 
         {started && (

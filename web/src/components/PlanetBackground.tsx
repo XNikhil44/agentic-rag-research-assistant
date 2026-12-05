@@ -3,7 +3,7 @@ import AsteroidBeltPlanet, { BeltPlanetParams } from "@/components/ui/asteroid-b
 // Module constants, so the scene is not retuned on every render.
 const IDLE: Partial<BeltPlanetParams> = {
   background: "#000000",
-  ink: "#b9b4ff",
+  ink: "#8ff6ff",
   center: [0.88, 0.3],
   size: 1.05,
   rocks: 3600,

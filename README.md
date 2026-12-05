@@ -46,6 +46,22 @@ Add a `GROQ_API_KEY` and/or `GEMINI_API_KEY` to `.env`.
 
 ## Usage
 
+### Animated web UI (React + TypeScript)
+
+Needs Node.js 18+.
+
+```bash
+cd web
+npm install
+npm run build
+cd ..
+python -m uvicorn api:app --port 8000     # open http://localhost:8000
+```
+
+For UI development, keep the API running and start `npm run dev` inside `web/`.
+
+### Streamlit and command line
+
 ```bash
 streamlit run app.py                      # web UI
 python main.py "your question" --trace    # command line
@@ -85,6 +101,8 @@ by design.
 config.py            settings from .env
 main.py              command line interface
 app.py               Streamlit UI
+api.py               HTTP API that streams agent progress
+web/                 React + TypeScript UI
 src/graph.py         LangGraph workflow
 src/agents/          router, retrieval, synthesis, reflection
 src/llm.py           LLM providers and fallback

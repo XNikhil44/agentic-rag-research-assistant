@@ -31,3 +31,25 @@ def test_orders_pages_and_skips_disambiguation(monkeypatch):
     assert [d["title"] for d in docs] == ["A", "B"]
     assert docs[0]["content"] == "first text"
     assert docs[1]["content"] == "second"  # falls back to the introduction
+
+
+def test_topic_query_drops_filler_words():
+    assert wiki_search.topic_query("retrieval augmented generation definition") == (
+        "retrieval augmented generation"
+    )
+    assert wiki_search.topic_query("definition") == "definition"
+
+
+def test_article_named_in_query_comes_first(monkeypatch):
+    titles = ["Prompt engineering", "Generative engine optimization",
+              "Retrieval-augmented generation"]
+    pages = [{"index": i, "title": t, "fullurl": t, "extract": "x"}
+             for i, t in enumerate(titles, 1)]
+    monkeypatch.setattr(wiki_search, "_get_pages", lambda params: pages)
+    monkeypatch.setattr(wiki_search, "full_text", lambda title, fallback: fallback)
+
+    docs = wiki_search.search_wiki("retrieval augmented generation definition", 2)
+
+    assert [d["title"] for d in docs] == [
+        "Retrieval-augmented generation", "Prompt engineering"
+    ]

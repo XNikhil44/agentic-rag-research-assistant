@@ -1,4 +1,6 @@
 """Fetch articles from the official Wikipedia (MediaWiki) API."""
+import re
+
 import requests
 from tenacity import retry, stop_after_attempt, wait_exponential
 
@@ -13,6 +15,26 @@ MAX_ARTICLE_CHARS = 20000
 API_URL = "https://en.wikipedia.org/w/api.php"
 # A descriptive client name; library default user agents may be rejected.
 USER_AGENT = "ResearchAssistant/0.1 (educational project)"
+# Words that describe the kind of answer wanted, not the topic being looked up.
+FILLER_WORDS = {"definition", "define", "meaning", "overview", "introduction",
+                "explanation", "explained", "explain", "what", "is", "are"}
+EXTRA_CANDIDATES = 4
+
+
+def topic_query(query: str) -> str:
+    """Drop filler words that can push the main article down the results."""
+    kept = [w for w in query.split() if w.lower().strip("?.,:") not in FILLER_WORDS]
+    return " ".join(kept) or query
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def title_in_query(title: str, query: str) -> bool:
+    """True if every word of the title (ignoring "(...)") appears in the query."""
+    words = _words(re.sub(r"\(.*?\)", "", title))
+    return bool(words) and words <= _words(query)
 
 
 def _get_pages(params: dict) -> list[dict]:
@@ -36,13 +58,14 @@ def full_text(title: str, fallback: str) -> str:
 
 @retry(stop=stop_after_attempt(2), wait=wait_exponential(min=2, max=5), reraise=True)
 def search_wiki(query: str, max_results: int) -> list[RetrievedDoc]:
+    query = topic_query(query)
     params = {
         "action": "query",
         "format": "json",
         "formatversion": 2,
         "generator": "search",
         "gsrsearch": query,
-        "gsrlimit": max_results,
+        "gsrlimit": max_results + EXTRA_CANDIDATES,
         "prop": "extracts|info|pageprops",
         "exintro": 1,
         "explaintext": 1,
@@ -50,7 +73,12 @@ def search_wiki(query: str, max_results: int) -> list[RetrievedDoc]:
         "inprop": "url",
         "ppprop": "disambiguation",
     }
-    pages = _get_pages(params)
+    pages = [
+        page for page in _get_pages(params)
+        if page.get("extract") and "disambiguation" not in page.get("pageprops", {})
+    ]
+    # Articles named in the query come first, then the search engine's own order.
+    pages.sort(key=lambda p: (not title_in_query(p["title"], query), p.get("index", 0)))
 
     return [
         {
@@ -59,8 +87,7 @@ def search_wiki(query: str, max_results: int) -> list[RetrievedDoc]:
             "url": page["fullurl"],
             "content": clean_text(full_text(page["title"], page["extract"]), MAX_ARTICLE_CHARS),
         }
-        for page in sorted(pages, key=lambda p: p.get("index", 0))
-        if page.get("extract") and "disambiguation" not in page.get("pageprops", {})
+        for page in pages[:max_results]
     ]
 
 

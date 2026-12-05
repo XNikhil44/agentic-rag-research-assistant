@@ -134,7 +134,9 @@ examples/            single pipeline run
 - Citation numbers are checked to exist, but not that the source supports the claim.
 - Only abstracts and search snippets are read for arXiv and the web, so chunking
   matters mainly for Wikipedia articles.
-- The committed evaluation results were produced before ranking was added.
+- The committed evaluation results come from single runs on only five questions, with
+  some rate-limit failures, and predate the latest Wikipedia search change. They do
+  not show whether ranking improves answers.
 - Free search and LLM services can rate limit or time out.
 - No conversation memory; each question is independent.
 - Tested with English questions only.

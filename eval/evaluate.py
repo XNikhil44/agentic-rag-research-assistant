@@ -2,6 +2,7 @@
 
     python -m eval.evaluate              # full agentic workflow
     python -m eval.evaluate --baseline   # single web search, no router or reflection
+    python -m eval.evaluate --no-ranking # workflow without passage ranking
     python -m eval.evaluate --limit 1    # quick check
 
 Results are also saved as JSON in the eval folder.
@@ -89,6 +90,8 @@ def summarise(results: list[dict]) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate the research assistant")
     parser.add_argument("--baseline", action="store_true", help="plain single-pass web RAG")
+    parser.add_argument("--no-ranking", action="store_true",
+                        help="agentic workflow without passage ranking, for comparison")
     parser.add_argument("--limit", type=int, help="only run the first N queries")
     parser.add_argument("--delay", type=float, default=10,
                         help="seconds between queries, to respect rate limits")
@@ -103,6 +106,9 @@ def main(argv: list[str] | None = None) -> int:
     items = json.loads((HERE / "sample_queries.json").read_text(encoding="utf-8"))
     items = items[: args.limit]
     mode = "baseline" if args.baseline else "agentic"
+    if args.no_ranking:
+        config.use_ranking = False
+        mode += "_no_ranking"
     run = run_baseline if args.baseline else run_agentic
 
     results = []

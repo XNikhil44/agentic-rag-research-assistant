@@ -27,6 +27,10 @@ class Config:
     max_web_results: int = field(default_factory=lambda: _env_int("MAX_WEB_RESULTS", 5))
     max_wiki_results: int = field(default_factory=lambda: _env_int("MAX_WIKI_RESULTS", 2))
     max_iterations: int = field(default_factory=lambda: _env_int("MAX_ITERATIONS", 2))
+    # Select the most relevant passages before writing the answer.
+    use_ranking: bool = field(
+        default_factory=lambda: _env("USE_RANKING", "true").lower() != "false"
+    )
     log_level: str = field(default_factory=lambda: _env("LOG_LEVEL", "INFO").upper())
 
     def validate(self) -> list[str]:

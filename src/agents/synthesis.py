@@ -89,7 +89,8 @@ def _result(answer: str, docs: list, citations: list, note: str) -> dict:
 
 
 def synthesis_node(state: WorkflowState) -> dict:
-    docs = merge_docs(state)
+    # The ranker fills all_docs; without it every retrieved document is used.
+    docs = state.get("all_docs") or merge_docs(state)
     if not docs:
         return _result("No documents were retrieved, so no answer can be given.",
                        [], [], "no documents")

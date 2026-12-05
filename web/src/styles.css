@@ -6,7 +6,7 @@
 :root { color-scheme: dark; --accent: #9d4dff; --cyan: #00f0ff; --ok: #39ff88; --bad: #ff3d71; --muted: #9aa3bd; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #000; color: #eef0fa; font: 16px/1.65 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; background: #020412 radial-gradient(ellipse at 50% 0%, #14245c 0%, #0a1030 40%, #020412 80%) fixed; color: #eef0fa; font: 16px/1.65 system-ui, "Segoe UI", sans-serif; }
 main { max-width: 900px; margin: 0 auto; padding: 48px 16px 80px; }
 header { text-align: center; }
 h1 { font-size: clamp(2.4rem, 8vw, 4rem); margin: 0; letter-spacing: -0.03em; }
@@ -16,9 +16,9 @@ header p { color: var(--muted); margin-top: 4px; }
 .glass { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; backdrop-filter: blur(14px); }
 .aurora { position: fixed; inset: 0; overflow: hidden; z-index: -1; }
 .aurora i { position: absolute; width: 45vmax; height: 45vmax; border-radius: 50%; filter: blur(110px); opacity: .2; animation: drift 18s ease-in-out infinite alternate; }
-.aurora i:nth-child(1) { background: #6a00ff; top: -15%; left: -10%; }
-.aurora i:nth-child(2) { background: #00d9ff; right: -15%; top: 20%; animation-delay: -6s; }
-.aurora i:nth-child(3) { background: #ff00c8; bottom: -25%; left: 25%; animation-delay: -11s; }
+.aurora i:nth-child(1) { background: #3d2bff; top: -15%; left: -10%; }
+.aurora i:nth-child(2) { background: #00c2b8; right: -15%; top: 20%; animation-delay: -6s; }
+.aurora i:nth-child(3) { background: #1565ff; bottom: -25%; left: 25%; animation-delay: -11s; }
 .search { display: flex; gap: 8px; padding: 8px; margin-top: 24px; transition: box-shadow .3s; }
 .search:focus-within { box-shadow: 0 0 0 2px var(--accent), 0 0 40px rgba(139,123,255,.35); }
 .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; padding: 0 12px; }

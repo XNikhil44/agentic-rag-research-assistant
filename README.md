@@ -1,3 +1,5 @@
+[![tests](https://github.com/XNikhil44/agentic-rag-research-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/XNikhil44/agentic-rag-research-assistant/actions/workflows/tests.yml)
+
 # Agentic RAG Multi-Agent Research Assistant
 
 Ask a research question and get a cited answer built from arXiv, web search and

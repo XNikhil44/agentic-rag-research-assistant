@@ -41,12 +41,13 @@ export default function App() {
       const next: Statuses = { ...old, [event.node]: outcome };
       if (event.node === "router") SOURCES.forEach((s) => (next[s] = "running"));
       if (SOURCES.includes(event.node) && SOURCES.every((s) => next[s] !== "running")) {
-        next.synthesis = "running";
+        next.ranker = "running";
       }
+      if (event.node === "ranker") next.synthesis = "running";
       if (event.node === "synthesis") next.reflection = "running";
       if (event.node === "reflection" && event.again) {
         SOURCES.forEach((s) => (next[s] = "running"));
-        next.synthesis = next.reflection = "idle";
+        next.ranker = next.synthesis = next.reflection = "idle";
       }
       return next;
     });

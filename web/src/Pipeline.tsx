@@ -5,24 +5,26 @@ export type Status = "idle" | "running" | "done" | "skipped" | "failed";
 export type Statuses = Record<string, Status>;
 
 const NODES = [
-  { id: "router", label: "Router", icon: "🧭", x: 90, y: 160, color: "#00f0ff",
+  { id: "router", label: "Router", icon: "🧭", x: 80, y: 160, color: "#00f0ff",
     about: "Classifies the question, picks sources and writes search keywords.", trace: "Router" },
-  { id: "arxiv", label: "arXiv", icon: "📄", x: 300, y: 55, color: "#ff3df2",
+  { id: "arxiv", label: "arXiv", icon: "📄", x: 265, y: 55, color: "#ff3df2",
     about: "Fetches research paper abstracts.", trace: "Arxiv" },
-  { id: "web", label: "Web", icon: "🌐", x: 300, y: 160, color: "#39ff88",
+  { id: "web", label: "Web", icon: "🌐", x: 265, y: 160, color: "#39ff88",
     about: "Searches the web for recent information.", trace: "Web" },
-  { id: "wiki", label: "Wikipedia", icon: "📚", x: 300, y: 265, color: "#ffd23f",
+  { id: "wiki", label: "Wikipedia", icon: "📚", x: 265, y: 265, color: "#ffd23f",
     about: "Reads article introductions for background.", trace: "Wikipedia" },
-  { id: "synthesis", label: "Synthesis", icon: "✍️", x: 520, y: 160, color: "#9d6bff",
+  { id: "ranker", label: "Ranker", icon: "🎯", x: 450, y: 160, color: "#4d8bff",
+    about: "Splits documents into passages and keeps the most relevant ones.", trace: "Ranker" },
+  { id: "synthesis", label: "Synthesis", icon: "✍️", x: 600, y: 160, color: "#9d6bff",
     about: "Writes the answer with numbered citations.", trace: "Synthesis" },
-  { id: "reflection", label: "Reflection", icon: "🔍", x: 710, y: 160, color: "#ff7a45",
+  { id: "reflection", label: "Reflection", icon: "🔍", x: 735, y: 160, color: "#ff7a45",
     about: "Reviews the draft and asks for another round if needed.", trace: "Reflection" },
 ];
 
 const EDGES: [string, string][] = [
   ["router", "arxiv"], ["router", "web"], ["router", "wiki"],
-  ["arxiv", "synthesis"], ["web", "synthesis"], ["wiki", "synthesis"],
-  ["synthesis", "reflection"],
+  ["arxiv", "ranker"], ["web", "ranker"], ["wiki", "ranker"],
+  ["ranker", "synthesis"], ["synthesis", "reflection"],
 ];
 
 const node = (id: string) => NODES.find((n) => n.id === id)!;
@@ -81,7 +83,7 @@ export default function Pipeline({ statuses, round, trace }: {
         })}
 
         {round > 1 && (
-          <path d="M 710 128 C 640 10, 400 -4, 300 28" className="edge loop" />
+          <path d="M 735 128 C 650 10, 400 -4, 265 28" className="edge loop" />
         )}
 
         {NODES.map((n, i) => {

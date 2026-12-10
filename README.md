@@ -6,6 +6,8 @@ Ask a research question and get a cited answer built from arXiv, web search and
 Wikipedia. The system chooses its sources, writes an answer with `[N]` citations,
 reviews its own draft and searches again if something is missing.
 
+![The web UI: question box and the live agent pipeline](docs/ui.png)
+
 ## Architecture
 
 ```mermaid

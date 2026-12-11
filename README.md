@@ -149,7 +149,10 @@ These metrics count keywords, source types and citation numbers. They do not jud
 whether an answer is correct or whether a cited source supports a claim, so they
 cannot show that one configuration writes better answers than another. With one run
 per question and 20 questions, differences of a few hundredths are within noise.
-Answer quality still needs human review or a judge model.
+Answer quality needs human review, which `python -m eval.review make` prepares:
+it shuffles the three configurations' answers under the labels A, B and C, you rate
+them from 1 to 5 in `eval/review_scores.csv`, and `python -m eval.review score`
+unblinds the ratings and reports the mean rating and wins per configuration.
 
 ## Project structure
 

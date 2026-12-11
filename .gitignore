@@ -8,3 +8,7 @@ __pycache__/
 *.log
 web/node_modules/
 web/dist/
+
+# generated blind-review files (the key would spoil the review)
+eval/review_sheet.md
+eval/review_key.json

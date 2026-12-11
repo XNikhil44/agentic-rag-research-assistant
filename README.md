@@ -121,6 +121,36 @@ These are simple proxies on a small set of questions. They do not measure factua
 correctness. The baseline only searches the web, so its source coverage is lower
 by design.
 
+### Results
+
+All three configurations answered the same 20 questions, once each, with no failed
+language-model calls. Averages:
+
+| Metric | Agentic + ranking | Agentic, no ranking | Baseline (web only) |
+|---|---|---|---|
+| Keyword coverage | 0.912 | 0.938 | 0.950 |
+| Source coverage | 0.800 | 0.800 | 0.375 |
+| Citation pass rate | 0.95 | 0.95 | 1.00 |
+| Iterations | 1.45 | 1.40 | 1.00 |
+| Seconds per question | 37.2 | 26.6 | 8.9 |
+
+What the numbers show:
+
+- **The agentic workflow draws on more kinds of sources** (source coverage 0.80 against
+  0.375). This is mostly by design, since the baseline only searches the web.
+- **On keyword coverage and citation pass rate it did not beat the baseline.** The
+  differences are small, but they do not favour the workflow, and it takes three to
+  four times longer.
+- **Passage ranking made no measurable difference** on these metrics and added about
+  10 seconds per question. A likely reason, not tested here, is that arXiv and web
+  results are only abstracts and snippets, which are already short.
+
+These metrics count keywords, source types and citation numbers. They do not judge
+whether an answer is correct or whether a cited source supports a claim, so they
+cannot show that one configuration writes better answers than another. With one run
+per question and 20 questions, differences of a few hundredths are within noise.
+Answer quality still needs human review or a judge model.
+
 ## Project structure
 
 ```
@@ -144,8 +174,11 @@ examples/            single pipeline run
 - Citation numbers are checked to exist, but not that the source supports the claim.
 - Only abstracts and search snippets are read for arXiv and the web, so chunking
   matters mainly for Wikipedia articles.
-- The committed evaluation results come from earlier single runs on only the first
-  five questions. They do not show whether ranking improves answers.
+- The evaluation has 20 questions, one run each, and simple automatic metrics. It does
+  not measure answer correctness (see Results above).
+- Some failed web searches are retried on another backend and not reported as
+  problems, so a run counts as clean when no language-model call failed, not when
+  every source answered.
 - Free search and LLM services can rate limit or time out.
 - No conversation memory; each question is independent.
 - Tested with English questions only.

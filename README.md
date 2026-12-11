@@ -183,6 +183,18 @@ examples/            single pipeline run
 - No conversation memory; each question is independent.
 - Tested with English questions only.
 
+## Credits
+
+Two UI components in `web/src/components/ui/` come from [21st.dev](https://21st.dev/),
+where both are listed under the MIT license:
+
+- [Asteroid Belt Planet](https://21st.dev/@kedhareswer/components/asteroid-belt-planet)
+  by Kedhareswer Naidu (background planet, built on three.js)
+- [Fluid Type](https://21st.dev/@reacthive/components/fluid-type) by ReactHive
+  (title text)
+
+The rest of the project is released under the [MIT License](LICENSE).
+
 ## Author
 
 Nikhil Kumar ([XNikhil44](https://github.com/XNikhil44))

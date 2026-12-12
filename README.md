@@ -149,10 +149,46 @@ These metrics count keywords, source types and citation numbers. They do not jud
 whether an answer is correct or whether a cited source supports a claim, so they
 cannot show that one configuration writes better answers than another. With one run
 per question and 20 questions, differences of a few hundredths are within noise.
-Answer quality needs human review, which `python -m eval.review make` prepares:
+Answer quality needs rating by a reader, which `python -m eval.review make` prepares:
 it shuffles the three configurations' answers under the labels A, B and C, you rate
 them from 1 to 5 in `eval/review_scores.csv`, and `python -m eval.review score`
-unblinds the ratings and reports the mean rating and wins per configuration.
+unblinds the ratings and reports the mean rating and wins per configuration. See
+"Answer quality" below for the ratings made so far.
+
+### Answer quality (rated blind by an LLM)
+
+The three configurations' answers were also rated from 1 to 5 with
+`python -m eval.review`. Their order was shuffled under the labels A, B and C, so
+the rater did not know which configuration wrote which answer. **The rater was
+Claude, a language model, in a single pass, not a human.** The ratings are in
+`eval/review_scores.csv`.
+
+| | Agentic + ranking | Agentic, no ranking | Baseline (web only) |
+|---|---|---|---|
+| Mean rating (1 to 5) | 4.00 | 4.10 | 3.45 |
+| Wins (ties split) | 9.5 | 7.5 | 3.0 |
+
+Paired differences over the 20 questions (mean, and its standard error):
+
+- Agentic + ranking minus baseline: +0.55 (0.29). Better on 13 questions, equal on 2,
+  worse on 5.
+- Agentic, no ranking, minus baseline: +0.65 (0.20). Better on 12, equal on 6, worse on 2.
+- Agentic + ranking minus no ranking: -0.10 (0.22). Better on 7, equal on 5, worse on 8.
+
+Reading: the rater preferred the agentic answers to the baseline answers, which fits
+the wider source coverage; baseline answers were more often thin or said that
+the retrieved documents lacked technical detail. **Ranking made no difference.**
+
+Limits of this rating:
+
+- The rater is a language model, and a single rater. It may favour longer, more
+  structured answers, and the answer formats differ enough between configurations that
+  the blinding is imperfect.
+- The review sheet held only answer text. Citations were **not** checked against
+  their sources, so the ratings do not show that the cited claims are supported.
+- Differences of a few tenths are within noise at 20 questions. The comparison with the
+  baseline is about two standard errors; it should be repeated with human raters
+  (`python -m eval.review make` prepares the sheet) before relying on it.
 
 ## Project structure
 
@@ -177,7 +213,7 @@ examples/            single pipeline run
 - Citation numbers are checked to exist, but not that the source supports the claim.
 - Only abstracts and search snippets are read for arXiv and the web, so chunking
   matters mainly for Wikipedia articles.
-- The evaluation has 20 questions, one run each, and simple automatic metrics. It does
+- The evaluation has 20 questions, one run each, simple automatic metrics, and one LLM rater. It does
   not measure answer correctness (see Results above).
 - Some failed web searches are retried on another backend and not reported as
   problems, so a run counts as clean when no language-model call failed, not when

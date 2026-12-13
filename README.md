@@ -222,6 +222,25 @@ examples/            single pipeline run
 - No conversation memory; each question is independent.
 - Tested with English questions only.
 
+## Future work
+
+Open items, in the order that would matter most for the research question:
+
+1. **Human ratings.** Repeat the blind answer rating with human readers; the ratings
+   so far came from a single language model.
+2. **Citation support.** Check whether each cited claim is actually supported by its
+   source. The current metrics only check that citation numbers exist.
+3. **Hinglish and multilingual questions.** The benchmark is English only.
+4. **A fairer baseline.** The baseline only searches the web, so source coverage
+   favours the agentic workflow by design. A baseline that queries all three sources
+   once would isolate the effect of routing, ranking and reflection.
+5. **Repeated runs.** Each question was run once, so run-to-run variation is unknown.
+6. **Reporting source failures.** A failed web search that falls back to another
+   backend is not counted as a problem in the evaluation.
+
+Changing the retrieval code or the evaluation script changes the saved-result
+fingerprint, so items 4 to 6 mean rerunning all three configurations.
+
 ## Credits
 
 Two UI components in `web/src/components/ui/` come from [21st.dev](https://21st.dev/),

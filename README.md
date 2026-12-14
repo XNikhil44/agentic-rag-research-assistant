@@ -190,6 +190,9 @@ Limits of this rating:
   baseline is about two standard errors; it should be repeated with human raters
   (`python -m eval.review make` prepares the sheet) before relying on it.
 
+Step-by-step instructions for repeating all of this are in
+[docs/reproduce.md](docs/reproduce.md).
+
 ## Project structure
 
 ```

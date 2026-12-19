@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Agentic RAG Research Assistant"
+type: software
+authors:
+  - family-names: "Kumar"
+    given-names: "Nikhil"
+repository-code: "https://github.com/XNikhil44/agentic-rag-research-assistant"
+license: MIT
+abstract: >-
+  A multi-agent research assistant built with LangGraph. A router chooses sources
+  (arXiv, web, Wikipedia), retrieved documents are split into passages and ranked
+  by keywords, embeddings and a cross-encoder, and a synthesis agent writes a cited
+  answer that a reflection agent can send back for another search round.
+keywords:
+  - retrieval-augmented generation
+  - multi-agent systems
+  - LangGraph
+  - evaluation
+date-released: 2026-12-19

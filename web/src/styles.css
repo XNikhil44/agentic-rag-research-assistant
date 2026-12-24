@@ -40,6 +40,7 @@ a { color: var(--peach); text-underline-offset: 3px }
   isolation: isolate;
 }
 .space {
+  overflow: hidden;
   position: fixed;
   inset: 0;
   z-index: -2;
@@ -59,11 +60,12 @@ nav a::before { content: ""; position: absolute; left: 0; height: 20px; width: 1
 footer.bar { margin-top: auto; color: #dfdce1; padding-bottom: 26px }
 footer button { font-size: 13px; gap: 10px }
 footer button:last-child { margin-left: auto }
+.home footer button:last-child { margin-left: 0 }
 .circle { border: var(--edge); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; background: #09090c50 }
 
 .landing {
   text-align: center;
-  margin: max(40px, calc(41svh - 274px)) auto 90px;
+  margin: max(40px, calc(24svh - 94px)) auto 68px;
   width: min(92%, 920px);
 }
 .eyebrow {
@@ -227,7 +229,7 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
 }
 @media (max-height: 780px) and (min-width: 701px) {
   .bar { padding-block: 18px }
-  .landing { margin-top: max(25px, calc(41svh - 234px)); margin-bottom: 50px }
+  .landing { margin-top: max(32px, calc(24svh - 74px)); margin-bottom: 50px }
   .landing h1 { font-size: clamp(46px, 5.25vw, 68px); margin: 9px 0 }
   .landing form { margin-top: 22px; padding-top: 16px }
   textarea { margin-bottom: 6px }
@@ -240,7 +242,7 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
   nav { gap: 14px }
   nav a { padding-left: 15px }
   nav button span { display: none }
-  .landing { margin-top: max(55px, calc(41svh - 267px)); margin-bottom: 64px }
+  .landing { margin-top: max(62px, calc(20svh - 74px)); margin-bottom: 64px }
   .eyebrow { font-size: 9px }
   .landing h1 { font-size: clamp(38px, 9.3vw, 56px); margin-block: 14px }
   .landing > p { font-size: 15px; max-width: 340px; margin: auto; text-wrap: balance }
@@ -271,7 +273,7 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
   .space { background-image: url(/orbit-portrait.webp) }
 }
 @media (max-width: 500px) and (max-height: 759px) {
-  .landing { margin-top: max(36px, calc(40svh - 236px)) }
+  .landing { margin-top: max(58px, calc(20svh - 74px)) }
   .landing h1 { margin-block: 8px; font-size: 39px }
   .landing form { margin-top: 14px }
   .suggestions { margin-top: 10px }
@@ -281,4 +283,72 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
 @media (max-width: 370px) {
   .tools b, .tools .auto svg:last-child { display: none }
   .tools button:nth-child(2) { min-width: 30px }
+}
+
+
+/* The ribbon shares the sky's pointer response but can run without WebGL. */
+.infinity {
+  position: absolute;
+  z-index: -1;
+  top: max(77px, 13svh);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(45svh, 50vw);
+  aspect-ratio: 1.86;
+  height: auto;
+  pointer-events: none;
+}
+.expanded .infinity {
+  top: 40svh;
+  width: min(104svh, 98vw);
+}
+.expanded header { visibility: hidden }
+.expanded main { display: none }
+.expanded footer { position: fixed; bottom: 0; left: 0; right: 0 }
+.view-scene { position: absolute; left: 50%; transform: translateX(-50%) }
+.view-scene:not(:disabled):active { transform: translateX(-50%) scale(.97) }
+.expanded .view-scene { position: static; transform: none }
+.expanded .view-scene:not(:disabled):active { transform: scale(.97) }
+.expanded footer button:last-child { display: none }
+.meteor {
+  position: absolute;
+  left: 24%;
+  top: 4%;
+  width: min(12vw, 170px);
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff9da, #ffad7066 20%, transparent);
+  box-shadow: 0 0 9px #ff9f5433;
+  animation: shoot 10s linear 1s infinite;
+}
+.meteor::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px 2px var(--peach);
+}
+.meteor.second { left: 98%; top: 31%; animation-delay: 6s; animation-duration: 13s }
+@media (prefers-reduced-motion: no-preference) {
+  .expanded:not(.paused) .infinity { animation: approach .65s cubic-bezier(.18,.8,.3,1) }
+}
+@keyframes approach {
+  from { opacity: .4; transform: translate(-50%, -75%) scale(.48) }
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: rotate(-34deg) translateX(0) }
+  3% { opacity: .85 }
+  14%, 100% { opacity: 0; transform: rotate(-34deg) translateX(-28vw) }
+}
+.paused .meteor { animation-play-state: paused }
+@media (max-width: 700px) {
+  .infinity { top: max(90px, 13svh); width: min(27svh, 52vw) }
+  .expanded .infinity { width: min(104svh, 100vw) }
+  .home footer button { font-size: 11px; gap: 5px }
+  .circle { width: 25px; height: 25px }
+}
+@media (max-width: 360px) {
+  .view-scene svg { display: none }
 }

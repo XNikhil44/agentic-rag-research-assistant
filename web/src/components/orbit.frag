@@ -102,9 +102,9 @@ void main() {
   vec3 sky = vec3(.016,.018,.033) + vec3(.10,.081,.11)*dust*dust*(1.+belt);
   sky += vec3(.8,.85,1.)*stars(skyPos,54.)*.42;
   sky += vec3(1.,.83,.72)*stars(p+aim*.017+vec2(time*.002,0.),17.)*.82;
-  vec2 moon = vec2(aspect*(.366-.101*compact),.298+.059*compact)
+  vec2 moon = vec2(aspect*(.366+.010*compact),.298+.039*compact)
     + vec2(.014*sin(time*.12),.012*cos(time*.25)) - aim*.022;
-  sky = satellite(sky,p-moon,mix(.066,.032,compact));
+  sky = satellite(sky,p-moon,mix(.066,.018,compact));
 
   float radius = max(.86, .95*aspect*aspect);
   float top = -.225 - .022 * compact + aim.y*.012 + .006*sin(time*.25) + .024*energy;

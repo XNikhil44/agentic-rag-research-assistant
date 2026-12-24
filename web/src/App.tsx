@@ -1,5 +1,6 @@
 import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import InfinityLoop from "./components/InfinityLoop";
 import { research } from "./api";
 import Pipeline, { activeStage, advance, type Statuses } from "./Pipeline";
 import { Icon, Mark, type Glyph } from "./Icons";
@@ -32,10 +33,19 @@ export default function App() {
   const controller = useRef<AbortController | null>(null);
   const reduced = useReducedMotion();
   const [canAnimate, setCanAnimate] = useState(true);
+  const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(!!reduced);
   const stage = activeStage(statuses);
   const home = !busy && !report;
 
+  useEffect(() => {
+    if (!expanded) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [expanded]);
   useEffect(() => setPaused(!!reduced), [reduced]);
   useEffect(() => {
     if (modal) dialog.current?.showModal();
@@ -104,10 +114,12 @@ export default function App() {
     void run(query);
   }
 
-  return <div className={`app ${home ? "home" : "working"} ${paused ? "paused" : ""}`}>
+  return <div className={`app ${expanded ? "expanded" : ""} ${home ? "home" : "working"} ${paused ? "paused" : ""}`}>
     <div className="space" aria-hidden>
       <Suspense fallback={null}><Planet onSupport={setCanAnimate} paused={paused || !!report} progress={busy ? stage.phase : null} /></Suspense>
+      {home && <><i className="meteor" /><i className="meteor second" /></>}
     </div>
+    {home && <InfinityLoop paused={paused || !!modal} />}
     <header className="row bar">
       <button className="brand" disabled={busy} onClick={() => home ? input.current?.focus() : reset()}><Mark />Agentic RAG</button>
       <nav>
@@ -163,8 +175,11 @@ export default function App() {
     </main>}
 
     <footer className="row bar">
-      {!report && canAnimate && <button onClick={() => setPaused(value => !value)}>
+      {!report && (home || canAnimate) && <button onClick={() => setPaused(value => !value)}>
         <span className="circle"><Icon name={paused ? "play" : "pause"} size={14} /></span>{paused ? "Play" : "Pause"} motion
+      </button>}
+      {home && <button className="view-scene" aria-pressed={expanded} onClick={() => setExpanded(v => !v)}>
+        <Icon name={expanded ? "cross" : "expand"} size={16} />{expanded ? "Back to research" : "View scene"}
       </button>}
       <button onClick={() => setModal("about")}><Icon name="route" size={17} />How it works</button>
     </footer>

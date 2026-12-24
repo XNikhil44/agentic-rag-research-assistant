@@ -1,4 +1,5 @@
 const paths = {
+  expand: "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6",
   history: "M3 11a9 9 0 1 1 2.3 7M3 5v6h6m3-4v5l3.5 2",
   upRight: "M5 19 19 5M5 5h14v14",
   right: "M4 12h16m-7-7 7 7-7 7",

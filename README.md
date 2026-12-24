@@ -95,6 +95,19 @@ python -m pytest
 
 Tests replace the LLM and the searches with fakes, so they need no keys or network.
 
+## Context faithfulness test (SwapTest)
+
+[SwapTest](https://github.com/XNikhil44/swaptest) changes one fact in the retrieved
+documents and checks that the answer changes with it.
+
+```bash
+pip install git+https://github.com/XNikhil44/swaptest
+python -m swaptest.cli swaptest_rag.yaml --repeat 3
+```
+
+Result on 24 Dec 2026 (Groq): 3 of 3 cases passed, 3 runs each.
+This covers only the synthesis step with three small cases, not search or ranking.
+
 ## Evaluation
 
 ```bash

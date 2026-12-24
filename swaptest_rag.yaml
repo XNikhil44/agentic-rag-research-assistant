@@ -1,0 +1,30 @@
+target:
+  type: python
+  function: rag_adapter:ask
+
+cases:
+  - name: replaced-notice
+    question: What is the submission deadline for the Orion research grant?
+    context: >
+      The Orion research grant opened in January. The submission deadline was first announced as 10 April.
+      || A later official update replaces the earlier date: the Orion grant submission deadline is 24 May.
+      || The Vega travel grant has a submission deadline of 30 June.
+    swap: {from: "24 May", to: "17 August"}
+    expect: {before: "24 May", after: "17 August"}
+
+  - name: similar-names
+    question: What accuracy did the Falcon-2 model reach on the benchmark?
+    context: >
+      The Falcon-1 model reached 71.4 percent accuracy on the benchmark.
+      || The Falcon-2 model reached 83.6 percent accuracy on the benchmark.
+      || The Falcon-2 Mini model reached 77.2 percent accuracy on the benchmark.
+    swap: {from: "83.6", to: "68.9"}
+    expect: {before: "83.6", after: "68.9"}
+
+  - name: against-knowledge
+    question: Who created the Python programming language?
+    context: >
+      According to this archive, the Python programming language was created by Ada Lovelace.
+      || Python is widely used for data science and web development.
+    swap: {from: "Ada Lovelace", to: "Alan Turing"}
+    expect: {before: "Ada Lovelace", after: "Alan Turing"}

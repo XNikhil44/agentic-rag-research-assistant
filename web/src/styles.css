@@ -59,8 +59,8 @@ nav a { color: inherit; padding-left: 23px; position: relative }
 nav a::before { content: ""; position: absolute; left: 0; height: 20px; width: 1px; background: #ffffff38 }
 footer.bar { margin-top: auto; color: #dfdce1; padding-bottom: 26px }
 footer button { font-size: 13px; gap: 10px }
-footer button:last-child { margin-left: auto }
-.home footer button:last-child { margin-left: 0 }
+footer > button:last-child { margin-left: auto }
+.home footer > button:last-child { margin-left: 0 }
 .circle { border: var(--edge); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; background: #09090c50 }
 
 .landing {
@@ -286,30 +286,41 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
 }
 
 
-/* The ribbon shares the sky's pointer response but can run without WebGL. */
-.infinity {
+/* Keep the foreground optics available when WebGL is disabled. */
+.optical-scene {
   position: absolute;
   z-index: -1;
   top: max(77px, 13svh);
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(45svh, 50vw);
-  aspect-ratio: 1.86;
+  width: min(50svh, 56vw);
+  aspect-ratio: 2;
   height: auto;
   pointer-events: none;
 }
-.expanded .infinity {
+.expanded .optical-scene {
   top: 40svh;
-  width: min(104svh, 98vw);
+  width: min(122svh, 99vw);
 }
+.expanded { touch-action: pan-y pinch-zoom }
 .expanded header { visibility: hidden }
 .expanded main { display: none }
 .expanded footer { position: fixed; bottom: 0; left: 0; right: 0 }
-.view-scene { position: absolute; left: 50%; transform: translateX(-50%) }
-.view-scene:not(:disabled):active { transform: translateX(-50%) scale(.97) }
-.expanded .view-scene { position: static; transform: none }
-.expanded .view-scene:not(:disabled):active { transform: scale(.97) }
-.expanded footer button:last-child { display: none }
+.scene-picker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.scene-picker button:is(:first-child, :last-child) { color: var(--muted); width: 36px }
+.scene-picker button:first-child svg { transform: rotate(90deg) }
+.scene-picker button:last-child svg { transform: rotate(-90deg) }
+.scene-picker span { font-size: 14px; font-weight: 550; min-width: 98px; text-align: center }
+.scene-picker .scene-label { position: absolute; clip-path: inset(50%); pointer-events: none }
+.expanded footer > button:last-child { display: none }
 .meteor {
   position: absolute;
   left: 24%;
@@ -332,7 +343,7 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
 }
 .meteor.second { left: 98%; top: 31%; animation-delay: 6s; animation-duration: 13s }
 @media (prefers-reduced-motion: no-preference) {
-  .expanded:not(.paused) .infinity { animation: approach .65s cubic-bezier(.18,.8,.3,1) }
+  .expanded:not(.paused) .optical-scene { animation: approach .65s cubic-bezier(.18,.8,.3,1) }
 }
 @keyframes approach {
   from { opacity: .4; transform: translate(-50%, -75%) scale(.48) }
@@ -344,11 +355,23 @@ details code, .node-detail code { display: block; font-size: 13px; margin-top: 1
 }
 .paused .meteor { animation-play-state: paused }
 @media (max-width: 700px) {
-  .infinity { top: max(90px, 13svh); width: min(27svh, 52vw) }
-  .expanded .infinity { width: min(104svh, 100vw) }
+  .optical-scene { top: max(90px, 13svh); width: min(29svh, 57vw) }
+  .expanded .optical-scene { width: min(122svh, 100vw) }
   .home footer button { font-size: 11px; gap: 5px }
   .circle { width: 25px; height: 25px }
 }
 @media (max-width: 360px) {
-  .view-scene svg { display: none }
+  .scene-picker button svg { display: none }
+}
+
+@media (max-width: 525px) {
+  .home:not(.expanded) .scene-picker button:is(:first-child, :last-child) { display: none }
+  .expanded .scene-picker {
+    bottom: 80px;
+    padding: 2px 6px;
+    border: var(--edge);
+    background: #100e15a8;
+    border-radius: 32px;
+  }
+  .expanded .scene-picker button svg { display: block }
 }

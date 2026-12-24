@@ -1,6 +1,7 @@
 import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import InfinityLoop from "./components/InfinityLoop";
+import OpticalScene from "./components/OpticalScene";
+import { scenes } from "./components/optics";
 import { research } from "./api";
 import Pipeline, { activeStage, advance, type Statuses } from "./Pipeline";
 import { Icon, Mark, type Glyph } from "./Icons";
@@ -33,18 +34,26 @@ export default function App() {
   const controller = useRef<AbortController | null>(null);
   const reduced = useReducedMotion();
   const [canAnimate, setCanAnimate] = useState(true);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const [scene, setScene] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(!!reduced);
   const stage = activeStage(statuses);
   const home = !busy && !report;
 
+  function stepScene(direction: number) {
+    setScene(i => (i + direction + scenes.length) % scenes.length);
+  }
+
   useEffect(() => {
     if (!expanded) return;
-    const escape = (event: KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setExpanded(false);
+      if (event.key === "ArrowLeft") stepScene(-1);
+      if (event.key === "ArrowRight") stepScene(1);
     };
-    window.addEventListener("keydown", escape);
-    return () => window.removeEventListener("keydown", escape);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [expanded]);
   useEffect(() => setPaused(!!reduced), [reduced]);
   useEffect(() => {
@@ -114,12 +123,24 @@ export default function App() {
     void run(query);
   }
 
-  return <div className={`app ${expanded ? "expanded" : ""} ${home ? "home" : "working"} ${paused ? "paused" : ""}`}>
+  return <div className={`app ${expanded ? "expanded" : ""} ${home ? "home" : "working"} ${paused ? "paused" : ""}`}
+    onTouchStart={e => {
+      const point = e.touches[0];
+      touch.current = expanded && e.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+    }}
+    onTouchEnd={e => {
+      const start = touch.current;
+      touch.current = null;
+      if (!expanded || !start) return;
+      const point = e.changedTouches[0];
+      const dx = point.clientX - start.x;
+      if (Math.abs(dx) > Math.max(45, Math.abs(point.clientY - start.y) * 1.5)) stepScene(dx < 0 ? 1 : -1);
+    }}>
     <div className="space" aria-hidden>
       <Suspense fallback={null}><Planet onSupport={setCanAnimate} paused={paused || !!report} progress={busy ? stage.phase : null} /></Suspense>
       {home && <><i className="meteor" /><i className="meteor second" /></>}
     </div>
-    {home && <InfinityLoop paused={paused || !!modal} />}
+    {home && <OpticalScene index={scene} paused={paused || !!modal} />}
     <header className="row bar">
       <button className="brand" disabled={busy} onClick={() => home ? input.current?.focus() : reset()}><Mark />Agentic RAG</button>
       <nav>
@@ -178,9 +199,13 @@ export default function App() {
       {!report && (home || canAnimate) && <button onClick={() => setPaused(value => !value)}>
         <span className="circle"><Icon name={paused ? "play" : "pause"} size={14} /></span>{paused ? "Play" : "Pause"} motion
       </button>}
-      {home && <button className="view-scene" aria-pressed={expanded} onClick={() => setExpanded(v => !v)}>
-        <Icon name={expanded ? "cross" : "expand"} size={16} />{expanded ? "Back to research" : "View scene"}
-      </button>}
+      {home && <div className="scene-picker" role="group" aria-label="Optical illusions">
+        <button aria-label="Previous scene" onClick={() => stepScene(-1)}><Icon name="down" size={16} /></button>
+        <span aria-live="polite" className={expanded ? "" : "scene-label"}>{scenes[scene].name}</span>
+        {!expanded && <button onClick={() => setExpanded(true)}><Icon name="expand" size={16} />View scene</button>}
+        <button aria-label="Next scene" onClick={() => stepScene(1)}><Icon name="down" size={16} /></button>
+      </div>}
+      {expanded && <button onClick={() => setExpanded(false)}><Icon name="cross" />Back to research</button>}
       <button onClick={() => setModal("about")}><Icon name="route" size={17} />How it works</button>
     </footer>
 

@@ -25,11 +25,12 @@ export async function research(
   query: string,
   onEvent: (event: ResearchEvent) => void,
   signal: AbortSignal,
+  context = "",
 ): Promise<void> {
   const response = await fetch("/api/research", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({ query, context }),
     signal,
   });
   if (!response.ok || !response.body) {
@@ -41,7 +42,10 @@ export async function research(
   let buffer = "";
   for (;;) {
     const { value, done } = await reader.read();
-    if (done) break;
+    if (done) {
+      if (buffer.trim()) onEvent(JSON.parse(buffer) as ResearchEvent);
+      break;
+    }
     buffer += value;
     const lines = buffer.split("\n");
     buffer = lines.pop() ?? "";
